@@ -45,6 +45,13 @@ Solution formats:
 - **`.pdf`** — LaTeX-typeset, fixed layout
 - **`.html`** — self-contained, MathJax-rendered (open in a browser)
 
+## Final cheat sheet
+
+A one-page A4 cheat sheet covering everything through eigenvalues & diagonalization — matrix ops, REF/RREF, determinants & adjugate/Cramer, LU, subspaces & bases, linear transformations, eigenvalues with the AM/GM multiplicity test, diagonalization and complex eigenvalues — matching the structure of the Final Review. Dense by design; print at 100% scale.
+
+- [`.html`](final-cheat-sheet.html) — self-contained, MathJax-rendered, works offline
+- [`.pdf`](final-cheat-sheet.pdf) — exact A4, print-ready
+
 ## Questions & corrections
 
 If a solution looks wrong, an assumption is unstated, or a problem does not make sense, please **open an issue on [LA-hw/issues](https://github.com/Franky100-pig/LA-hw/issues/new)** and quote the set and problem number (e.g. `Set 6, Problem 7(c)`). Corrections with a counterexample are especially welcome.
