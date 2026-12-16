@@ -14,13 +14,13 @@
 html, body { margin: 0; padding: 0; }
 body {
   font-family: -apple-system, "Helvetica Neue", "PingFang SC", "Segoe UI", sans-serif;
-  font-size: 13px; line-height: 1.32; color: #111; background: #fff;
+  font-size: 12.2px; line-height: 1.3; color: #111; background: #fff;
 }
 .sheet { width: 198mm; padding: 5mm 6mm; box-sizing: border-box;
          columns: 3; column-gap: 3.2mm; }
-h1 { font-size: 17px; margin: 0 0 1.6mm; text-align: center; letter-spacing: .2px;
+h1 { font-size: 16px; margin: 0 0 1.6mm; text-align: center; letter-spacing: .2px;
      color: #123a63; border-bottom: 1px solid #123a63; padding-bottom: 1mm; }
-h2 { font-size: 13px; margin: 1.4mm 0 .9mm; padding: 1.5px 4px;
+h2 { font-size: 12.4px; margin: 1.4mm 0 .9mm; padding: 1.5px 4px;
      background: #eef2f8; border-left: 2px solid #3a6aa5; break-after: avoid; }
 ul { margin: .5mm 0; padding-left: 9px; }
 li { margin: 0 0 .5mm; }
@@ -32,15 +32,17 @@ sub, sup { line-height: 0; }
 <body>
 <div class="sheet">
 <h1>Linear Algebra Cheat Sheet — through eigenvalues &amp; diagonalization</h1>
-<div class="sec"><h2>D1 · REF / RREF / pivots 行化简</h2><ul><li>RREF: leading entries are $1$, only nonzero in column; #pivots $=\operatorname{rank}$</li>
+<div class="sec"><h2>D1 · REF / RREF / pivots 行化简</h2><ul><li>Consistent $\iff$ ≥1 solution (unique / infinitely many / none); elementary row ops preserve the solution set, so row-equivalent $\Rightarrow$ same solutions</li>
+<li>RREF: leading entries are $1$, only nonzero in column; #pivots $=\operatorname{rank}$</li>
 <li>Free variables $=n-\operatorname{rank}$; nontrivial $Ax=0\iff$ free vars exist</li>
 <li>General solution: $x=x_p+x_n$; Nul basis: set one free var $=1$, others $0$</li>
 <li>Example: free $x_3\Rightarrow x=(-1+7t,\,2-3t,\,t)^{\mathsf T}$, Nul span $(7,-3,1)^{\mathsf T}$</li></ul></div>
 <div class="sec"><h2>D1 · Vector equations & independence 向量方程与无关</h2><ul><li>$x_1a_1+\cdots+x_na_n=b$ — same as $Ax=b$; consistent $\iff b\in\operatorname{Col}(A)$</li>
 <li>Independent $\iff Ax=0$ only trivial; $p>n$ vectors in $\mathbb R^n\Rightarrow$ dependent</li>
-<li>Basis $=$ independent $+$ spans; Col basis $=$ pivot columns of original $A$</li></ul></div>
+<li>Basis $=$ independent $+$ spans; Col basis $=$ pivot columns of original $A$</li>
+<li>Columns of $m\times n$ $A$ span $\mathbb R^m\iff A$ has a pivot in every row</li></ul></div>
 <div class="sec"><h2>D1 · Matrix operations 矩阵运算</h2><ul><li>$(AB)^{\mathsf T}=B^{\mathsf T}A^{\mathsf T}$; $(AB)^{-1}=B^{-1}A^{-1}$; $(A^{-1})^{\mathsf T}=(A^{\mathsf T})^{-1}$</li>
-<li>$2\times2$ inverse: $A^{-1}=\tfrac1{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$</li></ul></div>
+<li>$A^{\mathsf T}A$ is symmetric; Gauss-Jordan: $[A\mid I]\to[I\mid A^{-1}]$ when $A$ invertible; $2\times2$: $A^{-1}=\tfrac1{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$</li></ul></div>
 <div class="sec"><h2>D2 · Invertibility 可逆矩阵定理 ($n\times n$)</h2><ul><li>All equivalent: invertible $\iff\det\neq0\iff\operatorname{rank}=n\iff$ columns indep $\iff Ax=0$ only trivial $\iff\operatorname{Col}(A)=\mathbb R^n\iff0$ not an eigenvalue</li></ul></div>
 <div class="sec"><h2>D2 · LU factorization LU 分解 ★</h2><ul><li>$A=LU$: $U=$ REF of $A$ (no swaps); $L$ unit lower triangular</li>
 <li>Recording: subtracting $m\cdot$ row $j$ from row $i$ $\Rightarrow$ put $m$ into $L_{ij}$</li>
@@ -50,20 +52,25 @@ sub, sup { line-height: 0; }
 <div class="sec"><h2>D2 · Determinants 行列式</h2><ul><li>$\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc$; expand along the row/col with most zeros: $\det A=\sum_j(-1)^{i+j}a_{ij}M_{ij}$</li>
 <li>Row ops: swap $\to\times(-1)$; row $\times c\to\det\times c$; add multiple $\to$ unchanged; triangular $\to$ diagonal product</li>
 <li>$\det(AB)=\det A\,\det B$; $\det(A^{\mathsf T})=\det A$; $\det(A^{-1})=1/\det A$; $\det(kA)=k^n\det A$</li>
-<li>$|\det A|=$ area scale; $\det<0$ flips orientation</li></ul></div>
+<li>Permutation form: $\det A=\sum_{\sigma\in S_n}\operatorname{sgn}(\sigma)\prod_i a_{i,\sigma(i)}$ ($n!$ terms); $|\det A|=$ area scale, $\det<0$ flips orientation</li></ul></div>
 <div class="sec"><h2>D2 · Adjugate & Cramer 伴随与克拉默</h2><ul><li>$C_{ij}=(-1)^{i+j}M_{ij}$ (delete row $i$, col $j$); $\operatorname{adj}(A)=C^{\mathsf T}$</li>
 <li>$A\cdot\operatorname{adj}(A)=\det A\cdot I$; so $A^{-1}=\operatorname{adj}(A)/\det A$</li>
 <li>Cramer: $x_j=\dfrac{\det A_j}{\det A}$ ($A_j$ = column $j$ replaced by $b$); $\det A=0\Rightarrow$ no unique $x_j$</li></ul></div>
 <div class="sec"><h2>D3 · Subspaces & three spaces 子空间</h2><ul><li>Subspace: contains $0$, closed under $+$ and scalar; $x+y+z=0$ yes, $=1$ no</li>
 <li>Col basis $=$ pivot columns of ORIGINAL $A$; Row basis $=$ nonzero rows of RREF; Nul basis $=$ special solutions</li>
-<li>$\operatorname{rank}+\operatorname{nullity}=n$; rank vs $n$: one-to-one; rank vs $m$: onto</li></ul></div>
+<li>$\operatorname{Col}\subset\mathbb R^m$; Row/Nul $\subset\mathbb R^n$; $\operatorname{rank}=\dim\operatorname{Col}=\dim\operatorname{Row}$; nullity $=\dim\operatorname{Nul}$</li>
+<li>$\operatorname{rank}+\operatorname{nullity}=n$ (columns); basis of $\mathbb R^n$ has exactly $n$ vectors; rank vs $n$: one-to-one; rank vs $m$: onto</li></ul></div>
 <div class="sec"><h2>D3 · Coordinates & change of basis 换基</h2><ul><li>$x=P_B[x]_B$; $[x]_C=P_{C\leftarrow B}[x]_B$, $P_{C\leftarrow B}=P_C^{-1}P_B$; $P_{B\leftarrow C}=(P_{C\leftarrow B})^{-1}$</li></ul></div>
 <div class="sec"><h2>D3 · Linear transformations 线性变换</h2><ul><li>Standard matrix: columns $=T(e_1),\dots,T(e_n)$; $\ker T=\operatorname{Nul}(A)$, $\operatorname{im}T=\operatorname{Col}(A)$; $\dim\ker+\dim\operatorname{im}=n$</li>
 <li>Given $T(v_i)$ for a basis $\{v_i\}$: $A=[T(v_1)\cdots T(v_n)]\,[v_1\cdots v_n]^{-1}$</li>
-<li>One-to-one $\iff\ker T=\{0\}$; onto $\iff\operatorname{im}T=\mathbb R^m$; $(T\circ S)\leftrightarrow AB$ ($S$ first)</li></ul></div>
+<li>Linear: $T(u+v)=T(u)+T(v)$, $T(cu)=cT(u)$; in bases $[T]_{C\leftarrow B}=P_C^{-1}AP_B$</li>
+<li>One-to-one $\iff\ker T=\{0\}\iff$ pivot in every column; onto $\iff\operatorname{im}T=\mathbb R^m\iff$ pivot in every row; square: one-to-one $\iff$ onto</li>
+<li>$(T\circ S)\leftrightarrow AB$ ($S$ acts first)</li></ul></div>
 <div class="sec"><h2>D4 · Eigenvalues 特征值 ★</h2><ul><li>$\det(A-\lambda I)=0$; eigenvector: solve $(A-\lambda I)v=0$</li>
 <li>$2\times2$: $\lambda^2-(\operatorname{tr}A)\lambda+\det A=0$; $\lambda_{1,2}=\tfrac{\operatorname{tr}\pm\sqrt{\operatorname{tr}^2-4\det}}2$; $\lambda_1+\lambda_2=\operatorname{tr}$, $\lambda_1\lambda_2=\det$</li>
-<li>Triangular: eigenvalues $=$ diagonal entries; distinct-$\lambda$ eigenvectors automatically independent</li></ul></div>
+<li>Eigenvector needs $v\neq0$ (zero vector never counts); eigenspace $E_\lambda=\operatorname{Nul}(A-\lambda I)$</li>
+<li>Triangular: eigenvalues $=$ diagonal entries; distinct-$\lambda$ eigenvectors automatically independent</li>
+<li>Real $A$: nonreal $\lambda,\bar\lambda$ and $v,\bar v$ come in conjugate pairs; $n$ distinct eigenvalues $\Rightarrow$ diagonalizable</li></ul></div>
 <div class="sec"><h2>D4 · Multiplicity: AM vs GM 重数 ★</h2><ul><li>$AM(\lambda)=$ multiplicity of $\lambda$ as a root of $p(\lambda)$; $\sum AM=n$</li>
 <li>$GM(\lambda)=\dim$ eigenspace $=$ #free vars of $(A-\lambda I)=n-\operatorname{rank}(A-\lambda I)$</li>
 <li>$GM\le AM$ always; $AM=1\Rightarrow GM=1$ (simple root is safe)</li>
@@ -74,7 +81,7 @@ sub, sup { line-height: 0; }
 <li>Similar $A\sim B$: same char. poly, eigenvalues, $\det$, trace, rank (converse false)</li></ul></div>
 <div class="sec"><h2>D4 · Complex eigenvalues 复特征值 ($2\times2$, $\operatorname{tr}^2-4\det<0$)</h2><ul><li>$\lambda=a\pm bi$; $A\sim C=\begin{bmatrix}a&-b\\b&a\end{bmatrix}=r\cdot$rotation, $r=\sqrt{a^2+b^2}$, $\theta=\operatorname{atan2}(b,a)$</li>
 <li>$A^k=r^k\begin{bmatrix}\cos k\theta&-\sin k\theta\\\sin k\theta&\cos k\theta\end{bmatrix}$</li>
-<li>$\operatorname{atan2}$: $\alpha=\tan^{-1}(b/a)$; $a>0:\theta=\alpha$; $a<0:\theta=180^{\circ}-\alpha$; $a=0$: $b>0\to90^{\circ}$, $b<0\to-90^{\circ}$</li></ul></div>
+<li>$A$ rotates each $x$ by $\theta$ then scales by $r$ ($\cos\theta=a/r$, $\sin\theta=b/r$); $\operatorname{atan2}$: $\alpha=\tan^{-1}(b/a)$; $a>0:\theta=\alpha$; $a<0:\theta=180^{\circ}-\alpha$; $a=0$: $b>0\to90^{\circ}$, $b<0\to-90^{\circ}$</li></ul></div>
 </div>
 </body>
 </html>
